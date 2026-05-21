@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王昕天 - 宁波大学商学院教授</title>
+    <style>
+        /* 基础样式重置与全局设置 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 全局背景设置 */
+        body {
+            /* 引入背景图，替换为你实际的图片路径 */
+            background-image: url('images/nbubg.jpg');
+            /* 让图片覆盖全屏且居中显示 */
+            background-size: cover;
+            background-position: center;
+            /* 避免图片重复铺满 */
+            background-repeat: no-repeat;
+            /* 固定背景，滚动页面时背景保持不动 */
+            background-attachment: fixed;
+            /* 设置背景图加载前的备用底色 */
+            background-color: #e8f0f8;
+            /* 确保背景至少填满一屏 */
+            min-height: 100vh;
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 20px;
+        }
+
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* 主容器：半透明白色卡片浮在背景图上 */
+        .container {
+            background-color: rgba(255, 255, 255, 0.97);
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* =====================
+           头部区域背景图设置
+        ===================== */
+        header {
+            /* 头部单独加背景图，与body背景不同，可以换成其他图片 */
+            background-image: url('images/nbubg.jpg');
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            /* 圆角让header与container融合更自然 */
+            border-radius: 10px 10px 0 0;
+            /* 内边距给内容留白 */
+            padding: 40px 30px 30px;
+            margin: -40px -40px 30px -40px; /* 撑满container顶部 */
+            /* 相对定位，配合伪元素做半透明遮罩 */
+            position: relative;
+            text-align: center;
+            border-bottom: 2px solid #eaeaea;
+        }
+
+        /* 半透明白色遮罩，让背景图不影响文字可读性 */
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 10px 10px 0 0;
+            z-index: 0;
+        }
+
+        /* header 内所有直接子元素显示在遮罩之上 */
+        header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+        h1 { font-size: 2.5em; color: #2c3e50; margin-bottom: 5px; }
+        .subtitle { font-size: 1.2em; color: #7f8c8d; margin-bottom: 10px; }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px 25px;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+        .contact-item { display: flex; align-items: center; gap: 5px; }
+        .contact-item i { color: #0066cc; }
+
+        /* 导航 */
+        nav {
+            background-color: #2c3e50;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        nav a {
+            color: #ecf0f1;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        nav a:hover {
+            background-color: #34495e;
+            text-decoration: none;
+        }
+
+        /* 内容区块通用样式 */
+        section {
+            margin-bottom: 40px;
+            scroll-margin-top: 20px;
+        }
+        h2 {
+            color: #2980b9;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        h3 { color: #2c3e50; margin-top: 25px; margin-bottom: 10px; }
+
+        /* 列表与标签 */
+        .info-list { padding-left: 20px; }
+        .info-list li { margin-bottom: 8px; }
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .tag {
+            background-color: #e1f5fe;
+            color: #0277bd;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        /* 论文表格 */
+        .pub-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .pub-table th, .pub-table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .pub-table th {
+            background-color: #f2f6fc;
+            font-weight: 600;
+        }
+        .pub-table tr:nth-child(even) { background-color: #f9f9f9; }
+        .pub-table tr:hover { background-color: #f1f7ff; }
+        .year { font-weight: bold; color: #555; white-space: nowrap; }
+
+        /* 教材展示 */
+        .textbook-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .textbook-item {
+            text-align: center;
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .textbook-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .textbook-cover {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background-color: #f5f5f5;
+        }
+        .textbook-title {
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-bottom: 5px;
+        }
+        .textbook-press {
+            font-size: 0.85em;
+            color: #777;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #95a5a6;
+            font-size: 0.9em;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .container { padding: 20px; }
+            header { margin: -20px -20px 30px -20px; padding: 30px 20px; }
+            h1 { font-size: 2em; }
+            nav ul { gap: 10px; }
+            .pub-table { display: block; overflow-x: auto; }
+            .textbook-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+            .contact-info { flex-direction: column; align-items: center; gap: 10px; }
+        }
+    </style>
+    <!-- 引入图标库 (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部信息 -->
+        <header>
+            <!-- 请将以下src替换为您的实际个人照片路径 -->
+            <img src="images/wangxintian-portrait.jpg" alt="王昕天教授肖像照" class="profile-img">
+            <h1>王昕天</h1>
+            <p class="subtitle">教授 | 硕士生导师</p>
+            <p class="subtitle">宁波大学商学院 | 研究领域：农村电子商务与农业数字化</p>
+            <div class="contact-info">
+                <div class="contact-item"><i class="fas fa-envelope"></i> <strong>邮箱：</strong> wangxintian@nbu.edu.cn</div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i> <strong>地址：</strong> 浙江省宁波市江北区风华路818号3号教授楼304室</div>
+                <div class="contact-item"><i class="fas fa-user-graduate"></i> <strong>学历：</strong> 经济学硕士，管理学博士，经济学博士后</div>
+             </div>
+        </header>
+
+        <!-- 导航栏 -->
+        <nav>
+            <ul>
+                <li><a href="#intro">个人简介</a></li>
+                <li><a href="#courses">教学课程</a></li>
+                <li><a href="#papers">发表论文</a></li>
+                <li><a href="#projects">主持课题</a></li>
+                <li><a href="#textbooks">出版教材</a></li>
+            </ul>
+        </nav>
+
+        <!-- 个人简介 -->
+        <section id="intro">
+            <h2><i class="fas fa-user"></i> 个人简介</h2>
+            <p>王昕天，男，安徽蚌埠人，教授，硕士生导师，管理学博士，经济学博士后，毕业于中国社会科学院研究生院，现就职于宁波大学商学院，主要从事<strong>农村电子商务、农业数字化转型</strong>等方面研究。</p>
+            <p style="margin-top: 10px;">兼任半汤商学院特约研究员，中国技术经济学会会员，加拿大Sobey商学院访问学者，《阿里商业评论》特约评论员。</p>
+            <div class="tag-cloud">
+                <span class="tag">农村电商</span>
+                <span class="tag">农业数字化</span>
+                <span class="tag">电商扶贫</span>
+                <span class="tag">农产品供应链</span>
+                <span class="tag">社交电商</span>
+            </div>
+        </section>
+
+        <!-- 教学课程 -->
+        <section id="courses">
+            <h2><i class="fas fa-chalkboard-teacher"></i> 开设课程</h2>
+            <ul class="info-list">
+                <li><strong>电子商务概论</strong>（必修）</li>
+                <li><strong>电子商务经济学</strong>（必修）</li>
+                <li><strong>电子商务物流</strong>（必修）</li>
+                <li><strong>Python数据分析基础</strong>（必修/选修）</li>
+            </ul>
+        </section>
+
+        <!-- 发表论文 -->
+        <section id="papers">
+            <h2><i class="fas fa-file-alt"></i> 发表论文</h2>
+            <table class="pub-table">
+                <thead>
+                    <tr>
+                        <th width="15%">年份</th>
+                        <th>标题与作者</th>
+                        <th width="25%">期刊/会议</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="year">2025</td><td>王昕天,胡畔.启发式教学在工具类课程中的应用效果与经验启示——以Python数据分析课程为例</td><td>《高教学刊》2025(8)</td></tr>
+                    <tr><td class="year">2025</td><td>王昕天,康春鹏,汪向东.兼容互促: 电商驱动农产品商品化的理论机制与实践特征</td><td>《西北农林科技大学学报》2025(6)</td></tr>
+                    <tr><td class="year">2025</td><td>王昕天,荆林波,冯章伟.产业链视角下电商驱动农业数字化转型的理论解构与案例分析——兼论农业"产业大脑"的经验启示</td><td>《中国农村观察》2025(1)</td></tr>
+                    <tr><td class="year">2024</td><td>王昕天,荆林波,张斌.电商如何驱动农业产业链数字化</td><td>《中国软科学》2024(3)</td></tr>
+                    <tr><td class="year">2023</td><td>胡畔,王昕天.高职家庭经济困难学生学业成就影响因素及传导路径的SEM实证研究</td><td>《高校辅导员学刊》2023(7)</td></tr>
+                    <tr><td class="year">2022</td><td>王昕天,荆林波.疫情防控中农产品流通堵塞原因、短期应对与长期设想</td><td>《中国流通经济》2022(12).</td></tr>
+ <tr><td class="year">2020</td><td>王昕天,康春鹏和汪向东.电商扶贫背景下贫困主体获得感影响因素研究</td><td>《农业经济问题》2020(3)</td></tr>
+ <tr><td class="year">2019</td><td>王昕天,汪向东.社群化、流量分配与电商趋势:对“拼多多”现象的解读</td><td>《中国软科学》2019(7)</td></tr>
+ <tr><td class="year">2017</td><td>王昕天,汪雷.基于文本挖掘的在线旅游热词情报分析--以携程网为例</td><td>《情报理论与实践》2017(11)</td></tr>
+ <tr><td class="year">2015</td><td>汪向东,王昕天.电子商务与信息扶贫：互联网时代信息扶贫的新特点</td><td>《西北农林科技大学学报》2015(4)</td></tr>
+ <tr><td class="year">2015</td><td>王昕天,汪向东.电子商务背景下物流信息化的新趋势——基于信息化物流的研究框架</td><td>《中国流通经济》2015(1)</td></tr>
+ <tr><td class="year">2014</td><td>王昕天.信誉的作用——基于网上交易数据的研究</td><td>《第九届复杂网络会议论文集》北京：科学出版社,2014.</td></tr>
+                  </tbody>
+            </table>
+         </section>
+
+        <!-- 主持课题 -->
+        <section id="projects">
+            <h2><i class="fas fa-tasks"></i> 主持课题</h2>
+            <ol class="info-list">
+                <li><strong>国家社科基金一般项目</strong>：电商驱动农业产业链数字化的机制、效果与政策研究 (23BJY173)</li>
+                <li><strong>浙江省社科规划课题</strong>：电子商务扶贫研究：实施路径、协同机制和制度安排 (17NDJC111YB)</li>
+                <li><strong>宁波哲学社会科学重点项目</strong>：八八战略带动下宁波高水平对外开放研究 (G2023-5-14)</li>
+                <li><strong>宁波市哲学社会科学规划课题</strong>：宁波市生产性服务业转型升级路径研究 (G19-ZX01)</li>
+                <li><strong>宁波市政府决策咨询课题</strong>：宁波市生产性服务业调查 (J19-W1)</li>
+                <li><strong>宁波市政府决策咨询课题</strong>：宁波市进一步强化农产品地方品牌建设的对策研究 (J17-B2)</li>
+                <li><strong>农业农村部农村经济研究中心委托课题</strong>：疫情防控期间我国农产品应急流通体系建设研究 (NYK202206034)</li>
+                <li><strong>宁波市发改委委托项目</strong>：中华民族现代文明视域下宁波文化定位及"十五五"突破路径研究 (2024SWW070)</li>
+            </ol>
+        </section>
+
+        <!-- 出版教材 -->
+        <section id="textbooks">
+            <h2><i class="fas fa-book"></i> 出版教材</h2>
+            <div class="textbook-grid">
+                <div class="textbook-item">
+                    <img src="images/textbook-tourism-cover.jpg" alt="《旅游，重塑乡村》封面" class="textbook-cover">
+                    <div class="textbook-title">《旅游，重塑乡村》</div>
+                    <div class="textbook-press">中国旅游出版社, 2018</div>
+                </div>
+                <div class="textbook-item">
+                    <img src="images/textbook-county-cadre-cover.jpg" alt="《县域电商干部读本》封面" class="textbook-cover">
+                    <div class="textbook-title">《县域电商干部读本》</div>
+                    <div class="textbook-press">国家行政学院出版社, 2017</div>
+                </div>
+                <div class="textbook-item">
+                    <img src="images/textbook-100q-cover.jpg" alt="《农村电商100问》封面" class="textbook-cover">
+                    <div class="textbook-title">《农村电商100问》</div>
+                    <div class="textbook-press">中国人民大学出版社, 2016</div>
+                </div>
+                <div class="textbook-item">
+                    <img src="images/textbook-ecommerce-theory-cover.jpg" alt="《电子商务理论与实务》封面" class="textbook-cover">
+                    <div class="textbook-title">《电子商务理论与实务》</div>
+                    <div class="textbook-press">化学工业出版社, 2016</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚与版权 -->
+        <footer id="contact">
+            <p>© Powered by <strong>Xintian WANG</strong> 2025</p>
+            <p>版权所有，未经同意，禁止转载 Copyright All rights reserved</p>
+            <p style="margin-top: 15px;">
+                <a href="https://scholar.google.com/citations?user=YOUR_ID" aria-label="Google Scholar" style="margin: 0 10px;"><i class="fab fa-google-scholar fa-2x"></i></a>
+                <a href="https://orcid.org/YOUR-ORCID" aria-label="ORCID" style="margin: 0 10px;"><i class="fab fa-orcid fa-2x"></i></a>
+                <a href="https://www.researchgate.net/profile/YOUR_PROFILE" aria-label="ResearchGate" style="margin: 0 10px;"><i class="fab fa-researchgate fa-2x"></i></a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // 简单的平滑滚动效果
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
